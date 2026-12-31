@@ -30,6 +30,10 @@ yarn deploy
 
 `firebase.json` sets a content security policy that stops the page from sending data to any other origin.
 
+### Count usage
+
+Link the project to Cloud Logging in the Firebase console to log requests. The page requests `/made.txt` each time a video is finished, with no activity data, so counting those requests counts videos.
+
 ## How it works
 
 - `src/lib/archive`: opens the zip or folder, reads `activities.csv`, and parses FIT, GPX and TCX recordings.

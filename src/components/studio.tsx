@@ -24,6 +24,11 @@ function download(file: File): void {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
+// Hosting request logs count finished videos by this file, so every request must skip the browser cache.
+function countVideo(): void {
+  fetch("/made.txt", { cache: "no-store", keepalive: true }).catch(() => {});
+}
+
 const canShare = (file: File): boolean => navigator.canShare?.({ files: [file] }) ?? false;
 
 export function Studio({ report, years, progress, onYear, onReset }: Props) {
@@ -57,6 +62,7 @@ export function Studio({ report, years, progress, onYear, onReset }: Props) {
     try {
       const blob = await exportMp4(film, setEncoding, controller.signal);
       setVideo(new File([blob], `my-${report.year}-in-one-line.mp4`, { type: blob.type }));
+      countVideo();
     } catch (e) {
       if (controller.signal.aborted) return;
       console.error(e);
