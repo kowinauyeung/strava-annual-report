@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { resetConsent } from "@/lib/analytics";
 import type { PickedFile } from "@/lib/archive/source";
 import type { SceneId } from "@/lib/film/scenes";
 import type { Report } from "@/lib/report";
@@ -50,7 +51,12 @@ export function Landing({ onFiles, progress, error }: Props) {
         </div>
       </section>
       <ExportGuide />
-      <footer className="px-5 py-8 text-center text-sm sm:px-10">Not affiliated with or endorsed by Strava.</footer>
+      <footer className="px-5 py-8 text-center text-sm sm:px-10">
+        <p>Not affiliated with or endorsed by Strava.</p>
+        <button className="mt-1 min-h-11 cursor-pointer underline underline-offset-4" onClick={resetConsent}>
+          Change analytics choice
+        </button>
+      </footer>
     </main>
   );
 }

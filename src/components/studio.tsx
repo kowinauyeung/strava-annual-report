@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { trackVideoMade } from "@/lib/analytics";
 import { exportMp4, exportStill, ExportUnsupportedError } from "@/lib/film/export";
 import type { Scene, SceneId } from "@/lib/film/scenes";
 import type { Report } from "@/lib/report";
@@ -22,11 +23,6 @@ function download(file: File): void {
   a.download = file.name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
-
-// Hosting request logs count finished videos by this file, so every request must skip the browser cache.
-function countVideo(): void {
-  fetch("/made.txt", { cache: "no-store", keepalive: true }).catch(() => {});
 }
 
 const canShare = (file: File): boolean => navigator.canShare?.({ files: [file] }) ?? false;
@@ -62,7 +58,7 @@ export function Studio({ report, years, progress, onYear, onReset }: Props) {
     try {
       const blob = await exportMp4(film, setEncoding, controller.signal);
       setVideo(new File([blob], `my-${report.year}-in-one-line.mp4`, { type: blob.type }));
-      countVideo();
+      trackVideoMade();
     } catch (e) {
       if (controller.signal.aborted) return;
       console.error(e);

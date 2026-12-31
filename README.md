@@ -28,11 +28,11 @@ Then build and deploy:
 yarn deploy
 ```
 
-`firebase.json` sets a content security policy that stops the page from sending data to any other origin.
+`firebase.json` sets a content security policy that stops the page from connecting to any origin except its own and Google Analytics.
 
 ### Count usage
 
-Link the project to Cloud Logging in the Firebase console to log requests. The page requests `/made.txt` each time a video is finished, with no activity data, so counting those requests counts videos.
+Google Analytics loads only after a visitor allows it, and only in production builds. It counts visitors and sends a `video_made` event when a video is finished, with no activity data. See both under Analytics in the Firebase console. To use your own property, change `MEASUREMENT_ID` in `src/lib/analytics.ts`; a fork that keeps the ID reports to the original one.
 
 ## How it works
 
