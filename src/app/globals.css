@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), Impact, sans-serif;
+}
+
+@theme {
+  --color-cobalt: #1f3fe0;
+  --color-coral: #ff4d3a;
+  --color-ink: #12142b;
+  --color-sun: #ffcf33;
+  --color-paper: #f1f0fb;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-6 text-base font-bold;
+  &:disabled {
+    @apply cursor-default opacity-60;
+  }
+}
